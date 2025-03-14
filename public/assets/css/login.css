@@ -18,13 +18,29 @@
 
 .Login-button {
     margin-top: 30%;
+    display: flex;
+    justify-content: center;
 }
 
 .col-md-8 button {
-    background-color: pink;
+    background-color:rgb(248, 161, 190);
     color: black;
     border: pink;
     border-radius: 45%;
-    width: ;
+    width: 200px;
+}
+
+#forgetBtn {
+    margin-top: 5%;
+}
+
+#createAccount {
+    display: flex;
+    justify-content: center;
+}
+
+#createAccount a{
+    text-decoration: none;
+    color: gray;
 
 }

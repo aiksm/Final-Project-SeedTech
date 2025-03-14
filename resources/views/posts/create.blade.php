@@ -1,14 +1,23 @@
+@extends('layouts.app')
+
+@section('content')
+
+@section('footer')
+@include('layouts.footer')
+@endsection
+
+
+
 
 
 
 <form action="{{ route('posts.store') }}" method="POST">
 <div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Post') }}</div>
-                <div class="card-group">
-                    <div class="card">
+    {{-- <div class="row justify-content-center"> --}}
+        {{-- <div class="col-md-8"> --}}
+            {{-- <div class="card"> --}}
+                {{-- <div class="card-group"> --}}
+                    {{-- <div class="card"> --}}
                         <img src="" class="card-img-top" alt="...">
                         <div class="card-body">
                             <label class="form-label">Title</label>
@@ -30,4 +39,5 @@
         </div>
     </div>
 </div>
-</form>    
+</form> 
+@endsection

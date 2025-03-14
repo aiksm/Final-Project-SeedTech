@@ -1,11 +1,14 @@
 @extends('layouts.app')
 
+<link rel="stylesheet" href="{{ asset("/assets/css/resister.css") }}">
+
 @section('content')
 <div class="container">
-    <div class="row justify-content-center">
+    <p class="text">REGISTER FOR MY ACCOUNT</p>
+    {{-- <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Register') }}</div>
+            <div class="card"> --}}
+                {{-- <div class="card-header">{{ __('Register') }}</div> --}}
 
                 <div class="card-body">
                     <form method="POST" action="{{ route('register') }}">
@@ -61,6 +64,7 @@
                             </div>
                         </div>
 
+                        <div id="Resister-btn">
                         <div class="row mb-0">
                             <div class="col-md-6 offset-md-4">
                                 <button type="submit" class="btn btn-primary">
@@ -68,6 +72,14 @@
                                 </button>
                             </div>
                         </div>
+                        </div>
+
+                        <div id="Cancel-btn">
+                            <a class="btn btn-link" href="{{ url('/') }}">
+                                {{ __('Cancel') }}
+                            </a></div>
+
+
                     </form>
                 </div>
             </div>

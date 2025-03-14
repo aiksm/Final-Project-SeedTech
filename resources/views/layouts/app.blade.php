@@ -84,12 +84,13 @@
 
             @yield('content')
         </main>
+        @yield('footer')
     </div>
 </body>
 
 
 {{-- Footer Icon --}}
-    <div class="Footer">
+    {{-- <div class="Footer">
         <ul class="menuList">
             <a href="#"><i class="fas fa-home my-small"></i></a>
             <a href="#"><i class="fas fa-search my-small"></i></a>
@@ -97,5 +98,5 @@
             <a href="#"><i class="fas fa-users my-small"></i></i></a>
             <a href="#"><i class="fas fa-user my-small"></i></a>
         </ul>
-    </div>
+    </div> --}}
 </html>

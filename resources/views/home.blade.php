@@ -2,12 +2,16 @@
 
 @section('content')
 
+@section('footer')
+@include('layouts.footer')
+@endsection
+
 {{-- Search --}}
     <div class="search-button">
       <nav class="navbar navbar-light bg-light">
         <form class="form-inline d-flex">
           <input class="form-control me-3" type="search" placeholder="Search" aria-label="Search">
-          <button class="btn btn-outline-success my-2 my-sm-0" type="submit">Search</button>
+          <button class="btn btn-outline-success my-2 my-sm-0" type="submit">🔍</button>
         </form>
       </nav>
     </div>
@@ -17,9 +21,9 @@
 
       <div class="categories">
         <ul class="categories-list">
-          <button>Food</button>
-          <button>Cafe/Restaurant</button> 
-          <button>Event</button>
+          <button>Food🍴</button>
+          <button>Cafe/Restaurant☕️</button> 
+          <button>Event🚩</button>
           <button>Others</button>
         </ul>
       </div>    
@@ -72,17 +76,4 @@
                   </div>
                 </div>
             </div>
-
-{{-- Footer Icon
-            <div class="Footer">
-              <a href="#"><i class="fas fa-home fa-3x"></i></a>
-              <a href="#"><i class="fas fa-search fa-3x"></i></a>
-              <a href="#"><i class="far fa-plus-square fa-3x"></i></a>
-              <a href="#"><i class="fas fa-users fa-3x"></i></i></a>
-              <a href="#"><i class="fas fa-user fa-3x"></i></a>
-            </div> --}}
-
-
-
-
 @endsection

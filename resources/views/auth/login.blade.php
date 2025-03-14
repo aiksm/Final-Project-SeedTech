@@ -57,22 +57,32 @@
                     </div>
 
 
-                    <div class="Login-button">
+                    {{-- <div class="Login-button"> --}}
+                        @if (Route::has('password.request'))
+                                    <div id="forgetBtn"><a class="btn btn-link" href="{{ route('password.request') }}">
+                                        {{ __('Forgot Your Password?') }}
+                                    </a>
+                                    </div>
+                        @endif
+
+                        <div class="Login-button">
+
                         <div class="row mb-0">
                             <div class="col-md-8 offset-md-4">
                                 <button type="submit" class="btn btn-primary">
                                     {{ __('Login') }}
                                 </button>
 
-                                @if (Route::has('password.request'))
+                                {{-- @if (Route::has('password.request'))
                                     <a class="btn btn-link" href="{{ route('password.request') }}">
                                         {{ __('Forgot Your Password?') }}
                                     </a>
-                                @endif
+                                @endif --}}
 
-                                <a class="btn btn-link" href="{{ route('password.request') }}">
+                                <div id="createAccount">
+                                <a class="btn btn-link" href="{{ route('register') }}">
                                     {{ __('Create account') }}
-                                </a>
+                                </a></div>
 
 
                             </div>

@@ -1,0 +1,23 @@
+.search-button {
+    display: flex;
+    justify-content: center;
+}
+.search-button button {
+    color: rgb(232, 105, 147);
+    border-color: pink
+    
+}
+
+.categories-list {
+    display: flex;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.categories-list button {
+    background-color: rgb(248, 161, 190);
+    color: rgb(65, 65, 71);
+    border-radius: 50%;
+    border-color: pink;
+    padding: 5px;
+}

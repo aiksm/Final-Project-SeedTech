@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\UserController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +23,14 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::post('/login', [LoginController::class, 'login'])->name('login');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/mypage', [UserController::class, 'show'])->name('mypage');
+    Route::get('/mypage/edit', [UserController::class, 'edit'])->name('mypage.edit');
+    Route::post('/mypage/update', [UserController::class, 'update'])->name('mypage.update');
+});
 
 
 Route::resource('posts', PostController::class);

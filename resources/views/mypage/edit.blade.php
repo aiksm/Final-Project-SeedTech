@@ -1,0 +1,47 @@
+@extends('layouts.app')
+
+@section('content')
+
+@section('footer')
+@include('layouts.footer')
+@endsection
+
+<div class="container">
+    <h1>Edit Profile</h1>
+
+    @if(session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+    @endif
+
+    <form action="{{ route('mypage.update') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+
+        <div class="mb-3">
+            <label for="name" class="form-label">User Name</label>
+            <input type="text" name="name" class="form-control" value="{{ old('name', $user->name) }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="{{ old('email', $user->email) }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">New Password</label>
+            <input type="password" name="password" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="password_confirmation" class="form-label">Confirmed Password</label>
+            <input type="password" name="password_confirmation" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label for="avatar" class="form-label">Photo</label>
+            <input type="file" name="avatar" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">Renew</button>
+    </form>
+</div>
+@endsection

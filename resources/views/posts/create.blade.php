@@ -11,6 +11,7 @@
 
 
 <form action="{{ route('posts.store') }}" method="POST">
+    @csrf
 <div class="container">
     {{-- <div class="row justify-content-center"> --}}
         {{-- <div class="col-md-8"> --}}
@@ -51,7 +52,8 @@
                             <div id="Cancel-btn">
                                 <a class="btn btn-link" href="{{ url('/') }}">
                                     {{ __('Cancel') }}
-                                </a></div>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>

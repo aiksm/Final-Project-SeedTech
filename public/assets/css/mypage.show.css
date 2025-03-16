@@ -1,0 +1,9 @@
+#Profile-img {
+    display: flex;
+    justify-content: left;
+    padding-top: 10px;
+}
+
+#Profile-img a {
+    color: gray;
+} 

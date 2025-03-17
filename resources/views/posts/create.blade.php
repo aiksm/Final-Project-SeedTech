@@ -1,13 +1,9 @@
 @extends('layouts.app')
 
-@section('content')
-
-@section('footer')
-@include('layouts.footer')
-@endsection
-
 <link rel="stylesheet" href="{{ asset("/assets/css/create.css") }}">
 
+
+@section('content')
 
 
 <form action="{{ route('posts.store') }}" method="POST">
@@ -63,4 +59,8 @@
 </div>
 </form> 
 
+@endsection
+
+@section('footer')
+    @include('layouts.footer')
 @endsection

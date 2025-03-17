@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SharingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +33,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/mypage/edit', [UserController::class, 'edit'])->name('mypage.edit');
     Route::post('/mypage/update', [UserController::class, 'update'])->name('mypage.update');
 });
+
+Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('/sharing', [SharingController::class, 'index'])->name('sharing');
 
 
 Route::resource('posts', PostController::class);

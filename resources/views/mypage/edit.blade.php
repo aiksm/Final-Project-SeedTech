@@ -2,9 +2,7 @@
 
 @section('content')
 
-@section('footer')
-@include('layouts.footer')
-@endsection
+
 
 <div class="container">
     <h1>Edit Profile</h1>
@@ -44,4 +42,8 @@
         <button type="submit" class="btn btn-success">Renew</button>
     </form>
 </div>
+@endsection
+
+@section('footer')
+    @include('layouts.footer')
 @endsection

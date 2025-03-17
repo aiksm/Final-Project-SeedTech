@@ -1,12 +1,8 @@
 @extends('layouts.app')
 
-@section('content')
-
-@section('footer')
-@include('layouts.footer')
-@endsection
-
 <link rel="stylesheet" href="{{ asset("/assets/css/create.css") }}">
+
+@section('content')
 
 
 
@@ -62,4 +58,8 @@
 </div>
 </form> 
 
+@endsection
+
+@section('footer')
+    @include('layouts.footer')
 @endsection

@@ -2,9 +2,7 @@
 
 @section('content')
 
-@section('footer')
-@include('layouts.footer')
-@endsection
+
 
 {{-- Search --}}
     <div class="search-button">
@@ -76,4 +74,10 @@
                   </div>
                 </div>
             </div>
+
+            
+@endsection
+
+@section('footer')
+    @include('layouts.footer')
 @endsection

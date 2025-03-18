@@ -13,6 +13,18 @@
     margin-left: -25px;
 }
 
+p {
+    display: flex;
+    justify-content: left;
+}
+
+.Edit-Btn {
+    display: flex;
+    justify-content: left;
+}
+
+
+
 .Edit-Btn a {
     background-color: transparent;
     color: black;

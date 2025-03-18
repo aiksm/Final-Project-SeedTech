@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 
+use App\Models\Post;
+
+
+
 class UserController extends Controller
 {
     function show()
@@ -47,4 +51,14 @@ class UserController extends Controller
 
         return redirect()->route('mypage')->with('success', 'Complete your profile');
     }
+
+    public function mypage()
+{
+    $user = Auth::user();
+    $posts = Post::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
+
+    return view('mypage.show', compact('user', 'posts'));
+}
+
+
 }

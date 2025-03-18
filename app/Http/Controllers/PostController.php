@@ -13,10 +13,8 @@ class PostController extends Controller
     function home()
 
     {
-
-        $posts = Post::all();
-        return view('/home');
-
+        $post = Post::all();
+        return view('home', compact('posts'));
     }
 
     function create()
@@ -27,19 +25,37 @@ class PostController extends Controller
 
     function store(Request $request)
     {
-        $posts = new Post;
-        $posts -> title = $request -> title;
-        $posts -> body = $request -> body;
-        $posts -> user_id = Auth::id();
-        $posts -> genre = $request -> genre;
+        $post = new Post;
+        $post -> title = $request -> title;
+        $post -> body = $request -> body;
+        $post -> user_id = Auth::id();
+        $post -> genre = $request -> genre;
+        $post -> locate = $request -> locate;
+        // dd($request);
+        $path = $request->file('image')->store('public/posts/');
+        $post -> image_at = $request -> image_at;
+
+        // if ($request->hasFile('image')){
+        //     $path = $request->file('image')->store('posts', 'public');
+        //     $post->image_at = $path;
+        // }
+
+        $post -> save();
+
         // $posts -> image_at = $imagePath;
         
         return redirect()->route('home');
+    }
 
+    function filter(Request $request)
+    {
+        $genre =$request->genre;
+        $posts = Post::where('genre', $genre)->get();
+
+        return response()->json($posts);
     }
 
     function show($id)
-
     {
 
         // $posts = Post::find($id);
@@ -65,14 +81,18 @@ class PostController extends Controller
         $posts -> body = $request -> body;
         $posts -> locate = $request -> locate;
         $posts -> genre = $request -> genre;
-        $posts -> image_at = $request -> image_at;
+        // $posts -> image_at = $request -> image_at;
         $posts -> save();
 
 
-        return redirect('/home');
+        return redirect('home');
     }
 
-    
+    // function mypage()
+    // {
+    //     $posts =Post::where('user_id', Auth::id())->orderBy('created_at', 'desc')->get();
+    //     return view('mypage.show', compact('posts'));
+    // }
 
 
 }

@@ -6,7 +6,7 @@
 @section('content')
 
 
-<form action="{{ route('posts.store') }}" method="POST">
+<form action="{{ route('posts.store') }}" enctype="multipart/form-data" method="POST">
     @csrf
 <div class="container">
     {{-- <div class="row justify-content-center"> --}}
@@ -25,22 +25,23 @@
                             <br>
                             <label class="form-label">Tag</label>
                             {{-- <input type="text" name="due_date" class="form-control"> --}}
-                            <select class="form-select" aria-label="Default select example">
+                            <select class="form-select" aria-label="Default select example" name="genre">
                                 <option selected>Open this select menu</option>
-                                <option value="1">Food</option>
-                                <option value="2">Cafe/Restaurant</option>
-                                <option value="3">Event</option>
-                                <option value="4">Others</option>
+                                <option value="0">Food</option>
+                                <option value="1">Cafe/Restaurant</option>
+                                <option value="2">Event</option>
+                                <option value="3">Others</option>
                             </select>
                             <br>
                             <label class="form-label">Location</label>
-                            <select class="form-select" aria-label="Default select example">
+                            <select class="form-select" aria-label="Default select example" name="locate">
                                 <option selected>Open this select menu</option>
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option>
+                                <option value="0">One</option>
+                                <option value="1">Two</option>
+                                <option value="2">Three</option>
                             </select>
                             <br>
+                            <input type="file" name="image">
                             <div class="Share-btn">
                             <button type="submit" class="btn btn-primary">Share</button>
                             </div>

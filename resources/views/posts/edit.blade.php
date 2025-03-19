@@ -6,57 +6,59 @@
 
 
 
-<form action="{{ route('posts.store') }}" method="POST">
-<div class="container">
-    {{-- <div class="row justify-content-center"> --}}
-        {{-- <div class="col-md-8"> --}}
-            {{-- <div class="card"> --}}
-                {{-- <div class="card-group"> --}}
-                    {{-- <div class="card"> --}}
-                        <img src="https://images.pexels.com/photos/31148856/pexels-photo-31148856/free-photo-of-elegant-cocktails-cheers-in-a-stylish-lounge.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="...">
-                        <div class="card-body">
-                            <br>
-                            <label class="form-label">Title</label>
-                            <input type="text" name="title" class="form-control">
-                            <br>
-                            <label class="form-label">Text</label>
-                            <textarea name="body" class="form-control" cols="3" rows="3"></textarea>
-                            <br>
-                            <label class="form-label">Tag</label>
-                            {{-- <input type="text" name="due_date" class="form-control"> --}}
-                            <select class="form-select" aria-label="Default select example">
-                                <option selected>Open this select menu</option>
-                                <option value="1">Food</option>
-                                <option value="2">Cafe/Restaurant</option>
-                                <option value="3">Event</option>
-                                <option value="4">Others</option>
-                            </select>
-                            <br>
-                            <label class="form-label">Location</label>
-                            <select class="form-select" aria-label="Default select example">
-                                <option selected>Open this select menu</option>
-                                <option value="1">One</option>
-                                <option value="2">Two</option>
-                                <option value="3">Three</option>
-                            </select>
-                            <br>
-                            <div class="Share-btn">
-                            <button type="submit" class="btn btn-primary">Share</button>
-                            </div>
+<form action="{{ route('posts.update', $post->id) }}" method="POST" enctype="multipart/form-data">
+    @csrf
+    @method('PUT')
+    
+    <div class="container">
+        <br>
+                    
+        <img id="preview" src="{{ asset('storage/' . $post->image_at) }}" alt="preview" style="max-width: 100%">
+        {{-- @dd($post->image) --}}
 
-                            <div id="Cancel-btn">
-                                <a class="btn btn-link" href="{{ url('/') }}">
-                                    {{ __('Cancel') }}
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <br>
+        <input type="file" id="imageInput" accept="image/*" name="image">
+
+        <div class="card-body">
+            <br>
+            <label class="form-label">Title</label>
+            <input type="text" name="title" class="form-control" value="{{ old('title', $post->title) }}">
+            <br>
+            <label class="form-label">Text</label>
+            <textarea name="body" class="form-control" cols="3" rows="3">{{ old('body', $post->body) }}</textarea>
+            <br>
+            <label class="form-label">Tag</label>
+            <select class="form-select" name="genre" aria-label="Default select example">
+                <option selected>Open this select menu</option>
+                <option value="0" {{ $post->genre == 0 ? 'selected' : '' }}>Food</option>
+                <option value="1" {{ $post->genre == 1 ? 'selected' : '' }}>Cafe/Restaurant</option>
+                <option value="2" {{ $post->genre == 2 ? 'selected' : '' }}>Event</option>
+                <option value="3" {{ $post->genre == 3 ? 'selected' : '' }}>Others</option>
+            </select>
+            <br>
+            <label class="form-label">Location</label>
+            <select class="form-select" aria-label="Default select example" name="locate">
+                <option selected>Open this select menu</option>
+                <option value="0" {{ $post->locate == 0 ? 'selected' : '' }}>One</option>
+                <option value="1" {{ $post->locate == 1 ? 'selected' : '' }}>Two</option>
+                <option value="2" {{ $post->locate == 2 ? 'selected' : '' }}>Three</option>
+            </select>
+            <br>
+            <div class="Share-btn">
+                <button type="submit" class="btn btn-primary">Update</button>
+            </div>
+
+            <div id="Cancel-btn">
+                <a class="btn btn-link" href="{{ url('/') }}">
+                    {{ __('Cancel') }}
+                </a>
             </div>
         </div>
     </div>
-</div>
 </form> 
+
+<script src="{{ asset('js/imagePreview.js') }}"></script>
+
 
 @endsection
 

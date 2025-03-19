@@ -47,7 +47,7 @@
         <div class="card mb-3" style="max-width: 540px;">
             <div class="row g-0">
             <div class="col-md-4">
-                <img src="..." class="img-fluid rounded-start" alt="...">
+                <img src="{{ asset('storage/' . $post->image_at) }}" class="img-fluid rounded-start" alt="...">
             </div>
             <div class="col-md-8">
                 <div class="card-body">
@@ -56,6 +56,15 @@
                 <p class="card-text"><small class="text-muted">{{ $post->created_at }}</small></p>
                 </div>
             </div>
+
+
+            <form action="{{ route('posts.edit', $post->id) }}" method="GET">
+                <div class="Edit-btn">
+                    <button type="submit" class="btn btn-primary">Edit</button>
+                </div>
+            </form>
+
+            
             </div>
         </div>
         @endforeach
@@ -71,7 +80,7 @@
         <div class="card mb-3" style="max-width: 540px;">
             <div class="row g-0">
             <div class="col-md-4">
-                <img src="..." class="img-fluid rounded-start" alt="...">
+                <img src="{{ asset('storage/' . $post->image_at) }}" class="img-fluid rounded-start" alt="...">
             </div>
             <div class="col-md-8">
                 <div class="card-body">
@@ -80,11 +89,50 @@
                 <p class="card-text"><small class="text-muted">{{ $post->created_at }}</small></p>
                 </div>
             </div>
+
+            <form action="{{ route('posts.edit', $post->id) }}" method="GET">
+                <div class="Edit-btn">
+                    <button type="submit" class="btn btn-primary">Edit</button>
+                </div>
+            </form>
+
             </div>
         </div>
         @endforeach
     @endif
-        <br>
+
+    @if ($posts->isEmpty())
+      <p>Non Post yet</p>
+    @else
+    <div class="Post">
+        @foreach ($posts as $post)
+        <div class="card mb-3" style="max-width: 540px;">
+            <div class="row g-0">
+            <div class="col-md-4">
+                <img src="{{ asset('storage/' . $post->image_at) }}" class="img-fluid rounded-start" alt="...">
+            </div>
+            <div class="col-md-8">
+                <div class="card-body">
+                <h5 class="card-title">{{ $post->title }}</h5>
+                <p class="card-text">{{ $post->body }}</p>
+                <p class="card-text"><small class="text-muted">{{ $post->created_at }}</small></p>
+                </div>
+            </div>
+
+            <form action="{{ route('posts.edit', $post->id) }}" method="GET">
+                <div class="Edit-btn">
+                    <button type="submit" class="btn btn-primary">Edit</button>
+                </div>
+            </form>
+
+
+            </div>
+        </div>
+        @endforeach
+    @endif
+
+
+        {{-- <br>
         <div class="card mb-3" style="max-width: 540px;">
             <div class="row g-0">
             <div class="col-md-4">
@@ -116,7 +164,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 
 @endsection
 

@@ -22,6 +22,9 @@ class UserController extends Controller
     {
         $user = Auth::user();
         return view('mypage.edit', compact('user'));
+
+        $post = Post::findOrFail($id);
+        return view('posts.edit', compact('post'));
     }
 
     function update(Request $request)
@@ -31,20 +34,24 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string|max:20',
             'email' => 'required|email|unique:users,email,' . $user->id,
-            'password' => 'nullable|min:6|confirmed',
+            'password' => 'nullable|min:6|',
             'avatar' => 'nullable|image|max:2048' 
         ]);
 
         if ($request->hasFile('avatar')){
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
-            $user->avatar = $avatarPath;
+            try{
+                $avatarPath = $request->file('avatar')->store('avatars', 'public');
+                $user->avatar = $avatarPath;
+            }catch (\Exception $e) {
+                return redirect()->back()->with('error', 'Failed to upload.');
+            }
         }
 
         $user->name = $request->name;
         $user->email = $request->email;
 
         if ($request->filled('password')) {
-            $user->password = bcrypy($request->password);
+            $user->password = bcrypt($request->password);
         }
 
         $user->save();
@@ -52,13 +59,19 @@ class UserController extends Controller
         return redirect()->route('mypage')->with('success', 'Complete your profile');
     }
 
-    public function mypage()
-{
-    $user = Auth::user();
-    $posts = Post::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
+    function mypage()
+    {
+        $user = Auth::user();
+        $posts = Post::where('user_id', $user->id)->orderBy('created_at', 'desc')->get();
 
-    return view('mypage.show', compact('user', 'posts'));
-}
+        return view('mypage.show', compact('user', 'posts'));
+    }
+
+    // function edit($id)
+    // {
+    //     $post = Post::findOrFail($id);
+    //     return view('posts.edit', compact('post'));
+    // }
 
 
 }

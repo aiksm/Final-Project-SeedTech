@@ -19,21 +19,46 @@
 
       <div class="categories">
         <ul class="categories-list">
-          <button class="filter-btn" data-genre="food">Food🍴</button>
-          <button class="filter-btn" data-genre="cafe/restaurant">Cafe/Restaurant☕️</button> 
-          <button class="filter-btn" data-genre="event">Event🚩</button>
-          <button class="filter-btn" data-genre="others">Others</button>
+          <button class="filter-btn" data-genre="all">All 🔄</button>
+          <button class="filter-btn" data-genre="0">Food🍴</button>
+          <button class="filter-btn" data-genre="1">Cafe/Restaurant☕️</button> 
+          <button class="filter-btn" data-genre="2">Event🚩</button>
+          <button class="filter-btn" data-genre="3">Others</button>
         </ul>
       </div>    
 
+      <div id="post-list">
+        @foreach($posts as $post)
+            
+            <div class="card mb-3" style="max-width: 540px;" data-genre="{{!! $post->genre !!}}">
+                <div class="row g-0">
+                <div class="col-md-4">
+                    <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                    <h5 class="card-title">title:{{ $post->title }}</h5>
+                    <p class="card-text">{{ $post->body }}</p>
+                    <p class="card-text">{{ $post->genre }}</p>
+                    <p class="card-text"><small class="text-muted"></small>{{ $post->created_at }}</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+
+        @endforeach  
+
+      </div>
+
+
 {{-- AllPostList --}}
 
-            @foreach($posts as $post)
+            {{-- @foreach($posts as $post)
 
             <div class="card mb-3" style="max-width: 540px;">
                 <div class="row g-0">
                 <div class="col-md-4">
-                    <img src="" class="img-fluid rounded-start" alt="...">
+                  <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
@@ -45,19 +70,19 @@
                 </div>
               </div>
 
-            @endforeach  
+            @endforeach   --}}
           {{-- @else
             <p>Non Post</p>              
           @endif --}}
 
 
 
-          @foreach($posts as $post)
+          {{-- @foreach($posts as $post)
             
             <div class="card mb-3" style="max-width: 540px;">
                 <div class="row g-0">
                 <div class="col-md-4">
-                    <img src="" class="img-fluid rounded-start" alt="...">
+                    <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
@@ -69,15 +94,15 @@
                 </div>
               </div>
 
-            @endforeach  
+            @endforeach   --}}
 
 
-            @foreach($posts as $post)
+            {{-- @foreach($posts as $post)
             
             <div class="card mb-3" style="max-width: 540px;">
                 <div class="row g-0">
                 <div class="col-md-4">
-                    <img src="" class="img-fluid rounded-start" alt="...">
+                  <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
@@ -89,14 +114,14 @@
                 </div>
               </div>
 
-            @endforeach  
+            @endforeach   --}}
         
 
             
             <div class="card mb-3" style="max-width: 540px;">
                 <div class="row g-0">
                   <div class="col-md-4">
-                    <img src="..." class="img-fluid rounded-start" alt="...">
+                    <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
                   </div>
                   <div class="col-md-8">
                     <div class="card-body">
@@ -107,13 +132,13 @@
                   </div>
                 </div>
             </div>
-             
-
-<script src="{{ asset('js/filter.js') }}"></script>
-
 
             
 @endsection
+
+
+<script src="{{ asset('js/filter.js') }}"></script>
+
 
 @section('footer')
     @include('layouts.footer')

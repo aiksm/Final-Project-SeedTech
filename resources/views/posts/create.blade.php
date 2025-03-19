@@ -9,13 +9,15 @@
 <form action="{{ route('posts.store') }}" enctype="multipart/form-data" method="POST">
     @csrf
 <div class="container">
-    {{-- <div class="row justify-content-center"> --}}
-        {{-- <div class="col-md-8"> --}}
-            {{-- <div class="card"> --}}
-                {{-- <div class="card-group"> --}}
-                    {{-- <div class="card"> --}}
-                        <img src="https://images.pexels.com/photos/31148856/pexels-photo-31148856/free-photo-of-elegant-cocktails-cheers-in-a-stylish-lounge.jpeg?auto=compress&cs=tinysrgb&w=600" class="card-img-top" alt="...">
+                    <br>
+                    
+                        <img id="preview" src="" alt="preview" style="max-width: 100%; display: none;">
+                        <br>
+                        <input type="file" id="imageInput" accept="image/*" name="image">
+
+
                         <div class="card-body">
+
                             <br>
                             <label class="form-label">Title</label>
                             <input type="text" name="title" class="form-control">
@@ -41,7 +43,6 @@
                                 <option value="2">Three</option>
                             </select>
                             <br>
-                            <input type="file" name="image">
                             <div class="Share-btn">
                             <button type="submit" class="btn btn-primary">Share</button>
                             </div>
@@ -59,9 +60,16 @@
     </div>
 </div>
 </form> 
+<script src="{{ asset('js/preview.js') }}"></script>
+
 
 @endsection
 
 @section('footer')
     @include('layouts.footer')
 @endsection
+
+
+
+
+{{-- "https://images.pexels.com/photos/31148856/pexels-photo-31148856/free-photo-of-elegant-cocktails-cheers-in-a-stylish-lounge.jpeg?auto=compress&cs=tinysrgb&w=600" --}}

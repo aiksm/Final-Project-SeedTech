@@ -31,14 +31,12 @@ class PostController extends Controller
         $post -> user_id = Auth::id();
         $post -> genre = $request -> genre;
         $post -> locate = $request -> locate;
-        // dd($request);
-        $path = $request->file('image')->store('public/posts/');
-        $post -> image_at = $request -> image_at;
 
-        // if ($request->hasFile('image')){
-        //     $path = $request->file('image')->store('posts', 'public');
-        //     $post->image_at = $path;
-        // }
+        if ($request->hasFile('image')){
+            $originalName = time() . '_' . $request->image->getClientOriginalName(); 
+            $path = $request->image->storeAs('posts', $originalName, 'public');
+            $post -> image_at = $path;
+        }
 
         $post -> save();
 
@@ -49,7 +47,7 @@ class PostController extends Controller
 
     function filter(Request $request)
     {
-        $genre =$request->genre;
+        $genre =$request->query('genre');
         $posts = Post::where('genre', $genre)->get();
 
         return response()->json($posts);
@@ -67,26 +65,51 @@ class PostController extends Controller
 
     function edit($id)
     {
-        $posts = Post::find($id);
+        // $posts = Post::find($id);
+        // return view('posts.edit' ,['posts' =>$posts]);
 
-        return view('posts.edit' ,['posts' =>$posts]);
+        $post = Post::findOrFail($id);
+        return view('posts.edit', compact('post'));
     }
 
     function update(Request $request, $id)
 
     {
-        $posts = Post::find($id);
+        // $post = Post::find($id);
 
-        $posts -> title = $request -> title;
-        $posts -> body = $request -> body;
-        $posts -> locate = $request -> locate;
-        $posts -> genre = $request -> genre;
-        // $posts -> image_at = $request -> image_at;
-        $posts -> save();
+        // dd($request->all());
+        $post = Post::findOrFail($id);
 
 
-        return redirect('home');
+        $post -> title = $request -> title;
+        $post -> body = $request -> body;
+        $post -> locate = $request -> locate;
+        $post -> genre = $request -> genre;
+        // $post -> image_at = $request -> image_at;
+        // $post -> save();
+
+
+        // return redirect('home');
+
+
+        if ($request->hasFile('image')) {
+
+            if ($post->image_at) {
+                Storage::delete('public/' . $post->image_at);
+            }
+
+            
+            $path = $request->file('image')->store('public');
+            $post->image_at = str_replace('public/', '', $path);
+        }
+
+        $post->save();
+
+        return redirect()->route('home')->with('success', 'Post updated successfully');
     }
+
+
+    
 
     // function mypage()
     // {

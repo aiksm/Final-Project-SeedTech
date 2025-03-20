@@ -27,8 +27,11 @@ Route::get('/', function () {
 
 Auth::routes();
 
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('/home', [HomeController::class, 'index'])->name('home');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'home'])->name('home');
+Route::get('/home', [HomeController::class, 'home'])->name('home');
+// Route::get('/home', [HomeController::class, 'index']);
+Route::get('/home', [HomeController::class, 'home']);
+
 
 Route::post('/login', [LoginController::class, 'login'])->name('login');
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
@@ -38,6 +41,13 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/mypage/edit', [UserController::class, 'edit'])->name('mypage.edit');
     Route::post('/mypage/update', [UserController::class, 'update'])->name('mypage.update');
 });
+
+// Route::get('/mypage', [UserController::class, 'index'])->name('mypage.index');  //←.index追加
+Route::put('/mypage/update', [UserController::class, 'update'])->name('mypage.update');
+
+// Route::put('/mypage/update/{id}', [UserController::class, 'update'])->name('mypage.update');
+// Route::match(['PUT', 'POST'], '/mypage/update', [UserController::class, 'update'])->name('mypage.update');
+
 
 // Route::get('/mypage', [PostController::class, 'mypage'])->middleware('auth');
 Route::get('/mypage', [UserController::class, 'mypage'])->middleware('auth');
@@ -51,6 +61,7 @@ Route::get('/sharing', [SharingController::class, 'index'])->name('sharing');
 
 // Route::get('/posts', [PostController::class, 'home'])->name('home');
 Route::resource('posts', PostController::class);
+
 Route::get('/posts/filter', [PostController::class, 'filter'])->name('posts.filter');
 Route::get('/posts/{id}/edit', [PostController::class, 'edit'])->name('posts.edit');
 Route::put('/posts/{id}', [PostController::class ,'update'])->name('posts.update');

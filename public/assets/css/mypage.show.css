@@ -31,3 +31,13 @@ p {
     border-color: gray;
 
 }
+
+#PostEdit-btn button{
+    background-color: transparent;
+    color: black;
+    border-color: gray;
+}
+
+#PostEdit-btn {
+    padding-left: 80%;
+}

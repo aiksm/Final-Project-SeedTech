@@ -30,11 +30,12 @@ class UserController extends Controller
     function update(Request $request)
     {
         $user = Auth::user();
+        // $user = User::findOrFail($id);
 
         $request->validate([
             'name' => 'required|string|max:20',
             'email' => 'required|email|unique:users,email,' . $user->id,
-            'password' => 'nullable|min:6|',
+            'password' => 'nullable|min:6',
             'avatar' => 'nullable|image|max:2048' 
         ]);
 
@@ -56,7 +57,11 @@ class UserController extends Controller
 
         $user->save();
 
-        return redirect()->route('mypage')->with('success', 'Complete your profile');
+        // return redirect()->route('mypage', ['id' => $user->id])->with('success', 'Complete your profile');
+        return redirect()->route('mypage')->with('success', ' Complete your profile');
+        // return redirect()->route('mypage.show', ['id' => Auth::id()])->with('success', '更新が完了しました');
+
+
     }
 
     function mypage()
@@ -66,6 +71,17 @@ class UserController extends Controller
 
         return view('mypage.show', compact('user', 'posts'));
     }
+
+    public function index()
+    {
+        return view('mypage'); // ビューを表示
+    }
+
+    // function update(Request $request, $id)
+    // {
+    //     $user = User::findOrFail($id);
+    //     $user->update($request->all());
+    // }
 
     // function edit($id)
     // {

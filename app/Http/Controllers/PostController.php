@@ -10,12 +10,13 @@ use Illuminate\Support\Facades\Auth;
 class PostController extends Controller
 {
     //
-    function home()
+    // function home()
 
-    {
-        $post = Post::all();
-        return view('home', compact('posts'));
-    }
+    // {
+    //     // $post = Post::all();
+    //     $posts = Post::orderBy('created_at', 'desc')->get();
+    //     return view('home', compact('posts'));
+    // }
 
     function create()
 

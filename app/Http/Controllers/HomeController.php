@@ -23,9 +23,11 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function home()
     {
-        $posts =Post::all();
+        // $posts =Post::all();
+        // return view('home', compact('posts'));
+        $posts = Post::orderBy('created_at', 'desc')->get();
         return view('home', compact('posts'));
     }
 }

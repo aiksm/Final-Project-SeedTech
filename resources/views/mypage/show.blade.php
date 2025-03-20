@@ -53,13 +53,15 @@
                 <div class="card-body">
                 <h5 class="card-title">{{ $post->title }}</h5>
                 <p class="card-text">{{ $post->body }}</p>
+                {{-- <p class="card-text">{{ $post->genre }}</p> --}}
+                {{-- <p class="card-text">{{ $post->locate }}</p> --}}
                 <p class="card-text"><small class="text-muted">{{ $post->created_at }}</small></p>
                 </div>
             </div>
 
 
             <form action="{{ route('posts.edit', $post->id) }}" method="GET">
-                <div class="Edit-btn">
+                <div id="PostEdit-btn">
                     <button type="submit" class="btn btn-primary">Edit</button>
                 </div>
             </form>
@@ -72,7 +74,7 @@
 
 
 
-    @if ($posts->isEmpty())
+    {{-- @if ($posts->isEmpty())
       <p>Non Post yet</p>
     @else
     <div class="Post">
@@ -99,9 +101,9 @@
             </div>
         </div>
         @endforeach
-    @endif
+    @endif --}}
 
-    @if ($posts->isEmpty())
+    {{-- @if ($posts->isEmpty())
       <p>Non Post yet</p>
     @else
     <div class="Post">
@@ -129,7 +131,7 @@
             </div>
         </div>
         @endforeach
-    @endif
+    @endif --}}
 
 
         {{-- <br>
@@ -165,7 +167,7 @@
         </div>
     </div>
 </div> --}}
-
+<br>
 @endsection
 
 

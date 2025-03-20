@@ -30,7 +30,7 @@
       <div id="post-list">
         @foreach($posts as $post)
             
-            <div class="card mb-3" style="max-width: 540px;" data-genre="{{!! $post->genre !!}}">
+            <div class="card mb-3" style="max-width: 540px;" data-genre={{ $post->genre }}>
                 <div class="row g-0">
                 <div class="col-md-4">
                     <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
@@ -39,7 +39,9 @@
                     <div class="card-body">
                     <h5 class="card-title">title:{{ $post->title }}</h5>
                     <p class="card-text">{{ $post->body }}</p>
-                    <p class="card-text">{{ $post->genre }}</p>
+
+                    {{-- <p class="card-text">{{ $post->genre }}</p> --}}
+                    {{-- <p class="card-text">{{ $post->locate }}</p> --}}
                     <p class="card-text"><small class="text-muted"></small>{{ $post->created_at }}</p>
                     </div>
                 </div>
@@ -118,7 +120,7 @@
         
 
             
-            <div class="card mb-3" style="max-width: 540px;">
+            {{-- <div class="card mb-3" style="max-width: 540px;">
                 <div class="row g-0">
                   <div class="col-md-4">
                     <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
@@ -131,7 +133,7 @@
                     </div>
                   </div>
                 </div>
-            </div>
+            </div> --}}
 
             
 @endsection

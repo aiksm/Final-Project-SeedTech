@@ -48,7 +48,7 @@
                             </div>
 
                             <div id="Cancel-btn">
-                                <a class="btn btn-link" href="{{ url('/') }}">
+                                <a class="btn btn-link" href="{{ url('home') }}">
                                     {{ __('Cancel') }}
                                 </a>
                             </div>

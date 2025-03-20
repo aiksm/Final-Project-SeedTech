@@ -49,7 +49,7 @@
             </div>
 
             <div id="Cancel-btn">
-                <a class="btn btn-link" href="{{ url('/') }}">
+                <a class="btn btn-link" href="{{ url('mypage') }}">
                     {{ __('Cancel') }}
                 </a>
             </div>

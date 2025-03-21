@@ -21,6 +21,9 @@ class UserController extends Controller
                      ->orderBy('created_at', 'desc')
                      ->get();
 
+        // dd(request()->url());
+        // dd(session()->all());
+
         return view('mypage.show', compact('user', 'posts'));
     }
     /**
@@ -72,7 +75,12 @@ class UserController extends Controller
 
         $user->save();
 
-        return redirect()->route('mypage')->with('success', 'Profile updated successfully.');
+        // dd(session()->all());
+
+
+
+        return redirect()->route('mypage');
+        // return to_route('mypage');
     }
 }
 

@@ -7,8 +7,8 @@
 {{-- Search --}}
     <div class="search-button">
       <nav class="navbar navbar-light bg-light">
-        <form class="form-inline d-flex">
-          <input class="form-control me-3" type="search" placeholder="Search" aria-label="Search">
+        <form class="form-inline d-flex" id="searchForm">
+          <input id="searchInput" class="form-control me-3" type="search" placeholder="Search" aria-label="Search">
           <button class="btn btn-outline-success my-2 my-sm-0" type="submit">🔍</button>
         </form>
       </nav>
@@ -40,7 +40,7 @@
                     <h5 class="card-title">{{ $post->title }}</h5>
                     <p class="card-text">{{ $post->body }}</p>
 
-                    {{-- <p class="card-text">{{ $post->genre }}</p> --}}
+                    <p class="card-text">{{ $post->genre }}</p>
                     {{-- <p class="card-text">{{ $post->locate }}</p> --}}
                     <p class="card-text"><small class="text-muted"></small>{{ $post->created_at }}</p>
                     </div>

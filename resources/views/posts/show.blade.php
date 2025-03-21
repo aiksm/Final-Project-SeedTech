@@ -27,10 +27,10 @@
                             {{-- <input type="text" name="due_date" class="form-control"> --}}
                             <select class="form-select" aria-label="Default select example">
                                 <option selected>Open this select menu</option>
-                                <option value="1">Food</option>
-                                <option value="2">Cafe/Restaurant</option>
-                                <option value="3">Event</option>
-                                <option value="4">Others</option>
+                                <option value="Food">Food</option>
+                                <option value="Cafe/Restaurant">Cafe/Restaurant</option>
+                                <option value="Event">Event</option>
+                                <option value="Others">Others</option>
                             </select>
                             <br>
                             <label class="form-label">Location</label>

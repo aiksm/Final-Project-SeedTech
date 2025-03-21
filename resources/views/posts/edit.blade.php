@@ -15,9 +15,11 @@
                     
         <img id="preview" src="{{ asset('storage/' . $post->image_at) }}" alt="preview" style="max-width: 100%">
         {{-- @dd($post->image) --}}
+        <br>
 
         <br>
         <input type="file" id="imageInput" accept="image/*" name="image">
+        
 
         <div class="card-body">
             <br>

@@ -29,6 +29,7 @@ class HomeController extends Controller
         // return view('home', compact('posts'));
         $posts = Post::orderBy('created_at', 'desc')->get();
         return view('home', compact('posts'));
+
     }
     public function index()
     {

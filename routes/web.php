@@ -50,6 +50,8 @@ Route::get('/mypage', [UserController::class, 'mypage'])->middleware('auth')->na
 
 Route::get('/search', [SearchController::class, 'index'])->name('search');
 Route::get('/sharing', [SharingController::class, 'index'])->name('sharing');
+Route::get('home', [PostController::class, 'index'])->name('home'); // ホーム＆検索
+
 
 Route::resource('posts', PostController::class);
 Route::get('/posts/filter', [PostController::class, 'filter'])->name('posts.filter');

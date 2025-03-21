@@ -113,6 +113,25 @@ class PostController extends Controller
 
     return redirect()->route('mypage')->with('success', 'Post updated successfully.');
     }
+
+// 検索 home → index?
+public function index(Request $request)
+{
+    $query = $request->input('query'); // 検索ワードを取得
+
+    if (!empty($query)) {
+        // 検索ワードがある場合のみ取得
+        $posts = Post::where('title', 'LIKE', "%{$query}%")
+                     ->orWhere('body', 'LIKE', "%{$query}%")
+                     ->orderBy('created_at', 'desc')
+                     ->get();
+    } else {
+        // 検索ワードがなければ全投稿を取得
+        $posts = Post::orderBy('created_at', 'desc')->get();
+    }
+
+    return view('home', compact('posts', 'query'));
+}
     }
 
 

@@ -7,12 +7,17 @@
 {{-- Search --}}
     <div class="search-button">
       <nav class="navbar navbar-light bg-light">
-        <form class="form-inline d-flex" id="searchForm">
-          <input id="searchInput" class="form-control me-3" type="search" placeholder="Search" aria-label="Search">
+        <form class="form-inline d-flex" action="{{ route('home') }}" method="GET">
+          <input name="query" class="form-control me-3" type="search" placeholder="Search" aria-label="Search" value="{{ request('query') }}">
           <button class="btn btn-outline-success my-2 my-sm-0" type="submit">🔍</button>
         </form>
       </nav>
     </div>
+
+{{-- 検索ワードがあれば表示 --}}
+@if(request('query'))
+  <p class="mt-3">🔎 Searching results for「{{ request('query') }}」</p>
+@endif
 
 
 {{-- Categories --}}
@@ -27,7 +32,12 @@
         </ul>
       </div>    
 
-      <div id="post-list">
+{{-- Post List --}}
+<div id="post-list">
+  @if($posts->isEmpty())
+    <p class="text-muted">No Results Found</p>
+  @else
+
         @foreach($posts as $post)
             
             <div class="card mb-3" style="max-width: 540px;" data-genre={{ $post->genre }}>
@@ -47,8 +57,11 @@
                 </div>
                 </div>
             </div>
+  
 
         @endforeach  
+    @endif
+
 
       </div>
 

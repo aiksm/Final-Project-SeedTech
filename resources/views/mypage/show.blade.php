@@ -13,7 +13,7 @@
         <div class="text-center">
             <div id="Profile-img">
             @if ($user->avatar)
-                <a href="{{ route('mypage.edit') }}"><img src="{{ asset('storage/' . $user->avatar) }}" class="rounded-circle" width="100" height="100"></a>
+                <a href="{{ route('mypage.edit') }}"><img src="{{ asset('storage/' . $user->avatar) }}" class="rounded-circle" width="120" height="110"></a>
             @else
                 <a href="{{ route('mypage.edit') }}"><i class="fas fa-user-circle fa-6x"></i></a>
             </div>

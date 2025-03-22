@@ -49,6 +49,9 @@ Route::get('/posts/{id}/edit', [PostController::class, 'edit'])->name('posts.edi
 Route::get('/mypage', [UserController::class, 'mypage'])->middleware('auth')->name('mypage');
 
 Route::get('/search', [SearchController::class, 'index'])->name('search');
+Route::get('/search', [SearchController::class, 'search'])->name('search');
+
+
 Route::get('/sharing', [SharingController::class, 'index'])->name('sharing');
 Route::get('home', [PostController::class, 'index'])->name('home'); // ホーム＆検索
 

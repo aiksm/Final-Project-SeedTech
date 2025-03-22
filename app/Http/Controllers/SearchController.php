@@ -11,23 +11,6 @@ use Carbon\Carbon;
 
 class SearchController extends Controller
 {
-
-    // public function search(Request $request)
-    
-    // {
-    //     $posts = null; // デフォルトでは何も表示しない
-    
-    //     if ($request->has('search') && !empty($request->search)) {
-    //         $posts = Post::where('title', 'like', '%' . $request->search . '%')
-    //                     ->orWhere('body', 'like', '%' . $request->search . '%')
-    //                     ->orderBy('created_at', 'desc')
-    //                     ->get();
-    //         }
-    
-    //     return view('search.index', compact('posts'));
-    // }
-
-
     public function search(Request $request)
     {
         $posts = collect(); // デフォルトでは空のコレクション（何も表示しない）

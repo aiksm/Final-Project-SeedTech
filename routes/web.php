@@ -59,6 +59,8 @@ Route::get('home', [PostController::class, 'index'])->name('home'); // ホーム
 Route::resource('posts', PostController::class);
 Route::get('/posts/filter', [PostController::class, 'filter'])->name('posts.filter');
 Route::put('/posts/{id}', [PostController::class ,'update'])->name('posts.update');
+Route::delete('/posts/{id}', [PostController::class, 'destroy'])->name('posts.destroy');
+
 
 
 

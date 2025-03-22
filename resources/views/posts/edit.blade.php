@@ -59,6 +59,16 @@
     </div>
 </form> 
 
+
+<div id="Delete_button">
+<form action="{{ route('posts.destroy', $post->id) }}" method="POST" onsubmit="return confirm('Do you really want to delete this post?');">
+    @csrf
+    @method('DELETE')
+    <button type="submit" class="btn btn-danger">Delete Post</button>
+</form>
+</div>
+
+
 <script src="{{ asset('js/imagePreview.js') }}"></script>
 
 

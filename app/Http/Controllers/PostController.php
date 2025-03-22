@@ -114,9 +114,9 @@ class PostController extends Controller
     return redirect()->route('mypage')->with('success', 'Post updated successfully.');
     }
 
-// 検索 home → index?
-public function index(Request $request)
-{
+    // 検索 home → index?
+    public function index(Request $request)
+    {
     $query = $request->input('query'); // 検索ワードを取得
 
     if (!empty($query)) {
@@ -131,8 +131,23 @@ public function index(Request $request)
     }
 
     return view('home', compact('posts', 'query'));
-}
     }
+
+    function destroy($id)
+    {
+        $post = Post::findOrFail($id);
+
+        // 画像がある場合、ストレージから削除
+        if ($post->image_at) {
+            \Storage::delete('public/' . $post->image_at);
+        }
+
+        $post->delete();
+
+        return redirect()->route('posts.index')->with('success', 'Delete Completed');
+    }
+
+}
 
 
 

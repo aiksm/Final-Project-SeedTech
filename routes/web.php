@@ -60,38 +60,3 @@ Route::resource('posts', PostController::class);
 Route::get('/posts/filter', [PostController::class, 'filter'])->name('posts.filter');
 Route::put('/posts/{id}', [PostController::class ,'update'])->name('posts.update');
 Route::delete('/posts/{id}', [PostController::class, 'destroy'])->name('posts.destroy');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// Route::get('/home', [App\Http\Controllers\HomeController::class, 'home'])->name('home');
-// Route::get('/home', [HomeController::class, 'index']);
-// Route::get('/home', [HomeController::class, 'home']);
-// Route::get('/home', [HomeController::class, 'index'])->name('home');
-
-
-
-// Route::get('/mypage', [UserController::class, 'index'])->name('mypage.index');  //←.index追加
-// Route::put('/mypage/update', [UserController::class, 'update'])->name('mypage.update');
-
-// Route::put('/mypage/update/{id}', [UserController::class, 'update'])->name('mypage.update');
-// Route::match(['PUT', 'POST'], '/mypage/update', [UserController::class, 'update'])->name('mypage.update');
-// Route::get('/mypage', [PostController::class, 'mypage'])->middleware('auth');
-
-
-
-
-
-
-// Route::get('/posts', [PostController::class, 'home'])->name('home');
-

@@ -27,6 +27,7 @@ class PostController extends Controller
             'body' => 'required|string',
             'genre' => 'required|string',
             'locate' => 'nullable|string',
+            'custom_locate' => 'nullable|string|max:255', // カスタム入力用
             'image' => 'nullable|image|max:2048'
         ]);
 
@@ -35,7 +36,13 @@ class PostController extends Controller
         $post->body = $request->body;
         $post->user_id = Auth::id();
         $post->genre = $request->genre;
-        $post->locate = $request->locate;
+        // $post->locate = $request->locate;
+
+        $location = $request->input('locate');
+        if ($request->filled('custom_locate')) {
+        $location = $request->input('custom_locate'); // カスタム入力の値を優先
+        }
+        $post->locate = $location;
 
         // 画像アップロード処理
         if ($request->hasFile('image')) {
@@ -88,14 +95,23 @@ class PostController extends Controller
             'body' => 'required|string',
             'genre' => 'required|string',
             'locate' => 'nullable|string',
+            'custom_locate' => 'nullable|string', // 手入力の location を許可
             'image' => 'nullable|image|max:2048'
         ]);
 
         $post = Post::findOrFail($id);
         $post->title = $request->title;
         $post->body = $request->body;
-        $post->locate = $request->locate;
+        // $post->locate = $request->locate;
         $post->genre = $request->genre;
+
+        // 🔹 Location の処理
+        $location = $request->input('locate'); // `select` の値
+        if ($request->filled('custom_locate')) {
+            $location = $request->input('custom_locate'); // `input` の値を優先
+        }
+        $post->locate = $location;
+
 
 
     // 画像更新処理

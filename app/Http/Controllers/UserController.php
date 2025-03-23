@@ -82,6 +82,19 @@ class UserController extends Controller
         return redirect()->route('mypage');
         // return to_route('mypage');
     }
+
+    public function destroy(Request $request)
+    {
+    $user = Auth::user(); // 現在のログインユーザーを取得
+
+    // ユーザーを削除
+    $user->delete();
+
+    // ログアウトしてホームへリダイレクト
+    Auth::logout();
+
+    return redirect('/')->with('status', 'Account deleted successfully.');
+    }
 }
 
 

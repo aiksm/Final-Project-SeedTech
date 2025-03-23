@@ -2,6 +2,8 @@
 
 @section('content')
 
+<link rel="stylesheet" href="{{ asset("/assets/css/mypage.edit.css") }}">
+
 
 
 <div class="container">
@@ -40,8 +42,20 @@
             <input type="file" name="avatar" class="form-control">
         </div>
 
+        <div id="Renew-btn">
         <button type="submit" class="btn btn-success">Renew</button>
+        </div>
     </form>
+    <br>
+
+    <div id="Delete-btn">
+    <form action="{{ route('account.delete') }}" method="POST" onsubmit="return confirm('Are you sure you want to delete your account?');">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger">Delete Account</button>
+    </div>
+    </form>
+    
 </div>
 @endsection
 

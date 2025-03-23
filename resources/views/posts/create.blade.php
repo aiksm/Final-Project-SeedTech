@@ -36,12 +36,16 @@
                             </select>
                             <br>
                             <label class="form-label">Location</label>
-                            <select class="form-select" aria-label="Default select example" name="locate">
+                            <select class="form-select" name="locate" id="locateSelect">
                                 <option selected>Open this select menu</option>
                                 <option value="0">One</option>
                                 <option value="1">Two</option>
                                 <option value="2">Three</option>
+                                <option value="custom">Other (Enter manually)</option>
+
                             </select>
+                            <input type="text" class="form-control mt-2 d-none" id="customLocation" placeholder="Enter location manually">
+
                             <br>
                             <div class="Share-btn">
                             <button type="submit" class="btn btn-primary">Share</button>
@@ -68,6 +72,8 @@
 @section('footer')
     @include('layouts.footer')
 @endsection
+
+<script src="{{ asset('js/custom.js') }}"></script>
 
 
 

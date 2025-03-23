@@ -39,12 +39,22 @@
             </select>
             <br>
             <label class="form-label">Location</label>
-            <select class="form-select" aria-label="Default select example" name="locate">
+            <select class="form-select" name="locate" id="locateSelect">
                 <option selected>Open this select menu</option>
                 <option value="0" {{ $post->locate == 0 ? 'selected' : '' }}>One</option>
                 <option value="1" {{ $post->locate == 1 ? 'selected' : '' }}>Two</option>
                 <option value="2" {{ $post->locate == 2 ? 'selected' : '' }}>Three</option>
+                <option value="custom" {{ !in_array($post->locate, ['One', 'Two', 'Three']) ? 'selected' : '' }}>
+                    Other (Enter manually)
+                </option>
             </select>
+
+            <input type="text" class="form-control mt-2 {{ in_array($post->locate, ['One', 'Two', 'Three']) ? 'd-none' : '' }}" 
+                    id="customLocation" name="custom_locate" 
+                    value="{{ !in_array($post->locate, ['One', 'Two', 'Three']) ? $post->locate : '' }}" 
+                    placeholder="Enter location manually">
+
+
             <br>
             <div class="Share-btn">
                 <button type="submit" class="btn btn-primary">Update</button>

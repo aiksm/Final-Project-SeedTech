@@ -1,0 +1,18 @@
+#Renew-btn {
+    padding-left: 73%;
+    padding-top: 4px;
+}
+
+#Delete-btn button{
+    background-color: transparent;
+    color: gray;
+    border-color: transparent;
+    text-decoration: underline;
+    font-size: 12px;
+
+}
+
+#Delete-btn {
+    padding-left: 67%;
+    margin-top: -8px;
+}

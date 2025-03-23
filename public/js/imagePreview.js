@@ -18,4 +18,22 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+ // 🔹 Location（選択 or 手入力）処理
+ let select = document.getElementById("locateSelect");
+ let input = document.getElementById("customLocation");
+
+ if (select && input) {
+     select.addEventListener("change", function () {
+         if (select.value === "custom") {
+             input.classList.remove("d-none");
+             input.setAttribute("name", "custom_locate");
+             select.removeAttribute("name");
+         } else {
+             input.classList.add("d-none");
+             input.removeAttribute("name");
+             select.setAttribute("name", "locate");
+         }
+     });
+ }
 });

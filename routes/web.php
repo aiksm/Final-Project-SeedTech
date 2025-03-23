@@ -43,6 +43,8 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::match(['post', 'put'], '/mypage/update', [UserController::class, 'update'])->name('mypage.update');
+Route::delete('/account/delete', [UserController::class, 'destroy'])->name('account.delete');
+
 
 
 Route::get('/posts/{id}/edit', [PostController::class, 'edit'])->name('posts.edit');

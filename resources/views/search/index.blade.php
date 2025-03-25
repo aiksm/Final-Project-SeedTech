@@ -56,6 +56,8 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ $post->title }}</h5>
                             <p class="card-text">{{ $post->body }}</p>
+                            <p class="card-text">{{ $post->genre }}</p>
+                            <p class="card-text">{{ $post->locate }}</p>
                             <p class="card-text"><small class="text-muted">{{ $post->created_at }}</small></p>
                         </div>
                     </div>

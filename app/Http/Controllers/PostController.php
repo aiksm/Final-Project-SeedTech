@@ -28,7 +28,7 @@ class PostController extends Controller
             'genre' => 'required|string',
             'locate' => 'nullable|string',
             'custom_locate' => 'nullable|string|max:255', // カスタム入力用
-            'image' => 'nullable|image|max:2048'
+            'image' => 'required|image|max:2048'
         ]);
 
         $post = new Post();
@@ -49,7 +49,10 @@ class PostController extends Controller
             $filename = time() . '_' . $request->file('image')->getClientOriginalName();
             $path = $request->file('image')->storeAs('posts', $filename, 'public');
             $post->image_at = $path;
-        }
+        } 
+        // else {
+        //     $post->image_at = null; // 画像なしでも投稿できるように明示的に設定
+        // }
 
         $post->save();
 

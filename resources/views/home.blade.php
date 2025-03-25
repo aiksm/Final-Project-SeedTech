@@ -25,10 +25,10 @@
       <div class="categories">
         <ul class="categories-list">
           <button class="filter-btn" data-genre="all">All 🔄</button>
-          <button class="filter-btn" data-genre="0">Food🍴</button>
-          <button class="filter-btn" data-genre="1">Cafe/Restaurant☕️</button> 
-          <button class="filter-btn" data-genre="2">Event🚩</button>
-          <button class="filter-btn" data-genre="3">Others</button>
+          <button class="filter-btn" data-genre="Food">Food🍴</button>
+          <button class="filter-btn" data-genre="Cafe/Restaurant">Cafe/Restaurant☕️</button> 
+          <button class="filter-btn" data-genre="Event">Event🚩</button>
+          <button class="filter-btn" data-genre="Others">Others</button>
         </ul>
       </div>    
 
@@ -51,7 +51,7 @@
                     <p class="card-text">{{ $post->body }}</p>
 
                     <p class="card-text">{{ $post->genre }}</p>
-                    {{-- <p class="card-text">{{ $post->locate }}</p> --}}
+                    <p class="card-text">{{ $post->locate }}</p>
                     <p class="card-text"><small class="text-muted"></small>{{ $post->created_at }}</p>
                     </div>
                 </div>

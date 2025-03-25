@@ -8,9 +8,22 @@
 
 <form action="{{ route('posts.store') }}" enctype="multipart/form-data" method="POST">
     @csrf
+
+    {{-- **全体のエラーメッセージを表示** --}}
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+
+
 <div class="container">
                     <br>
-                    
                         <img id="preview" src="" alt="preview" style="max-width: 100%; display: none;">
                         <br>
                         <input type="file" id="imageInput" accept="image/*" name="image">
@@ -29,19 +42,26 @@
                             {{-- <input type="text" name="due_date" class="form-control"> --}}
                             <select class="form-select" aria-label="Default select example" name="genre">
                                 <option selected>Open this select menu</option>
-                                <option value="0">Food</option>
-                                <option value="1">Cafe/Restaurant</option>
-                                <option value="2">Event</option>
-                                <option value="3">Others</option>
+                                <option value="Food">Food</option>
+                                <option value="Cafe/Restaurant">Cafe/Restaurant</option>
+                                <option value="Event">Event</option>
+                                <option value="Others">Others</option>
                             </select>
                             <br>
                             <label class="form-label">Location</label>
                             <select class="form-select" name="locate" id="locateSelect">
                                 <option selected>Open this select menu</option>
-                                <option value="0">One</option>
-                                <option value="1">Two</option>
-                                <option value="2">Three</option>
-                                <option value="custom">Other (Enter manually)</option>
+                                <option value="ITpark">ITpark</option>
+                                <option value="downtown">Downtown</option>
+                                <option value="lapu-lapu">Lapu-lapu</option>
+                                <option value="maribago">Maribago</option>
+                                <option value="mandaue">Mandaue</option>
+                                <option value="liloan">Liloan</option>
+                                <option value="liloan">Liloan</option>
+                                <option value="talamban">Talamban</option>
+                                <option value="Mabolo">Mabolo</option>
+                                <option value="talisay">Talisay</option>
+                                <option value="custom">Other (Typing location)</option>
 
                             </select>
                             <input type="text" class="form-control mt-2 d-none" id="customLocation" placeholder="Enter location manually">

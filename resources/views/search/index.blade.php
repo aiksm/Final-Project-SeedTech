@@ -22,10 +22,10 @@
             <p class="text-muted">No Results Found</p>
         @else
             @foreach($posts as $post)
-                <div class="card mb-3" style="max-width: 540px;">
+                <div class="card mb-3 border-0" style="max-width: 540px;">
                     <div class="row g-0">
                         <div class="col-md-4">
-                            <img src="{{ asset('storage/' . $post->image_at) }}" class="img-fluid rounded-start" alt="...">
+                            <img src="{{ asset('storage/' . $post->image_at) }}" class="img-fluid rounded-start fade-img" alt="...">
                         </div>
                         <div class="col-md-8">
                             <div class="card-body">
@@ -47,10 +47,10 @@
     <h3>✨You might like these...</h3>
     <div class="recommendations">
         @foreach($recommendedPosts as $post)
-            <div class="card mb-3" style="max-width: 540px;">
+            <div class="card mb-3 border-0" style="max-width: 540px;">
                 <div class="row g-0">
                     <div class="col-md-4">
-                        <img src="{{ asset('storage/'.$post->image_at) }}" class="img-fluid rounded-start" alt="...">
+                        <img src="{{ asset('storage/'.$post->image_at) }}" class="img-fluid rounded-start fade-img" alt="...">
                     </div>
                     <div class="col-md-8">
                         <div class="card-body">
@@ -69,6 +69,9 @@
 <br>
 
 @endsection
+
+
+<script src="{{ asset('js/search.js') }}"></script>
 
 
 

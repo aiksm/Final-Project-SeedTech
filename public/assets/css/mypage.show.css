@@ -41,3 +41,15 @@ p {
 #PostEdit-btn {
     padding-left: 80%;
 }
+
+.fade-img {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in {
+    opacity: 1;
+    transform: scale(1);
+}
+

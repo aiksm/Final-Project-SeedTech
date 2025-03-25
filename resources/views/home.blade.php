@@ -40,10 +40,10 @@
 
         @foreach($posts as $post)
             
-            <div class="card mb-3" style="max-width: 540px;" data-genre={{ $post->genre }}>
+            <div class="card mb-3 border-0" style="max-width: 540px;" data-genre={{ $post->genre }}>
                 <div class="row g-0">
                 <div class="col-md-4">
-                    <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start" alt="...">
+                    <img src="{{ asset( 'storage/'.$post -> image_at) }}" class="img-fluid rounded-start fade-img" alt="...">
                 </div>
                 <div class="col-md-8">
                     <div class="card-body">
@@ -153,6 +153,8 @@
 
 
 <script src="{{ asset('js/filter.js') }}"></script>
+<script src="{{ asset('js/home.js') }}"></script>
+
 
 
 @section('footer')

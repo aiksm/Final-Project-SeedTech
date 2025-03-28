@@ -66,6 +66,7 @@
       </div>
 
 
+      
 {{-- AllPostList --}}
 
             {{-- @foreach($posts as $post)

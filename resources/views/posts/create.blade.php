@@ -55,8 +55,6 @@
                                 <option value="downtown">Downtown</option>
                                 <option value="lapu-lapu">Lapu-lapu</option>
                                 <option value="maribago">Maribago</option>
-                                <option value="mandaue">Mandaue</option>
-                                <option value="liloan">Liloan</option>
                                 <option value="liloan">Liloan</option>
                                 <option value="talamban">Talamban</option>
                                 <option value="Mabolo">Mabolo</option>

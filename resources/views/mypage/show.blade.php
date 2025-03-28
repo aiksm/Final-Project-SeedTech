@@ -7,6 +7,8 @@
 
 
 <div class="container">
+    <div class="profile-container">
+
     <h1>{{ $user->name }}</h1>
 
     {{-- <div class="card p-4"> --}}
@@ -20,11 +22,13 @@
                 {{-- <img src="" class="rounded-circle"> --}}
             @endif
         </div>
+    </div>
+    
         <br>
         {{-- <h3 class="mt-3">{{ $user->name }}</h3> --}}
         {{-- <p>{{ $user->email }}</p> --}}
-        <p>Profile:</p>
-            <input type="text" name="title" class="form-control" style="border: none; outline; none">
+        {{-- <p>Profile:</p> --}}
+            {{-- <input type="text" name="title" class="form-control" style="border: none; outline; none"> --}}
         
 
         <br>

@@ -1,7 +1,23 @@
+/* .profile-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 40px; 
+} */
+
+.profile-container h1 {
+    padding-top: 30px;
+    padding-left: 60%;
+    position: absolute;
+    top: 75px;
+    left: -15px;
+}
+
 #Profile-img {
     display: flex;
     justify-content: left;
     padding-top: 10px;
+    padding-left: 60px;
 }
 
 #Profile-img a {
@@ -11,6 +27,7 @@
 .PostHistory ul {
     font-size: 20px;
     margin-left: -25px;
+    margin-top: 20px;
 }
 
 p {
@@ -20,7 +37,9 @@ p {
 
 .Edit-Btn {
     display: flex;
-    justify-content: left;
+    justify-content: right;
+    padding-right: 18%;
+    margin-top: -90px;
 }
 
 

@@ -5,10 +5,10 @@ document.addEventListener("DOMContentLoaded", function () {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add("fade-in");
-                observer.unobserve(entry.target); // 一度表示されたら監視を解除
+                observer.unobserve(entry.target); 
             }
         });
-    }, { threshold: 0.3 }); // 30%見えたら発火
+    }, { threshold: 0.3 }); 
 
     images.forEach(img => observer.observe(img));
 });
